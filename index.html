@@ -22,6 +22,16 @@
     </div>
     <section class="tree-stage" aria-label="Three-dimensional Christmas tree and illuminated Merry Christmas sign">
       <canvas id="tree-canvas" aria-label="A realistic three-dimensional Christmas tree beside a Merry Christmas sign"></canvas>
+      <div class="tree-fallback" id="tree-fallback" aria-hidden="true">
+        <div class="tree-fallback-sign"><small>MERRY</small>CHRISTMAS</div>
+        <div class="tree-fallback-tree">
+          <span class="tree-fallback-star">âœ¦</span>
+          <span class="tree-fallback-tier t1"></span><span class="tree-fallback-tier t2"></span>
+          <span class="tree-fallback-tier t3"></span><span class="tree-fallback-tier t4"></span>
+          <span class="tree-fallback-tier t5"></span><span class="tree-fallback-tier t6"></span>
+          <span class="tree-fallback-ornaments"></span>
+        </div>
+      </div>
       <div class="tree-vignette" aria-hidden="true"></div>
       <div class="tree-ground-glow" aria-hidden="true"></div>
     </section>
@@ -42,6 +52,40 @@
     <footer class="intro-footer"><span>FOUR NAMES · FOUR LITTLE ADVENTURES</span><span>MADE WITH LOVE · MORGAN FRAMES</span></footer>
   </main>
   <noscript><p class="no-script">Please enable JavaScript to experience the 3D Christmas tree.</p></noscript>
-  <script src="assets/js/music.js"></script><script type="module" src="assets/js/tree-intro.js"></script>
+  <script src="assets/js/music.js"></script><script type="module">
+  const activateTreeFallback = (reason) => {
+    console.error('Christmas tree module could not start:', reason);
+    document.body.classList.add('tree-fallback-active');
+    const msg = document.getElementById('intro-message');
+    if (msg) msg.textContent = 'The 3D tree could not load on this browser, so a Christmas display has been shown instead.';
+    const button = document.getElementById('ignite-button');
+    const shell = document.getElementById('intro-shell');
+    const enter = document.getElementById('enter-button');
+    const hint = document.getElementById('intro-scroll-hint');
+    if (button && !button.dataset.fallbackBound) {
+      button.dataset.fallbackBound = '1';
+      button.addEventListener('click', () => {
+        if (button.dataset.fallbackLit) return;
+        button.dataset.fallbackLit = '1';
+        shell.classList.add('is-lighting');
+        button.disabled = true;
+        button.textContent = 'LIGHTS ARE COMING TO LIFEâ€¦';
+        window.setTimeout(() => {
+          shell.classList.add('is-lit');
+          if (enter) { enter.classList.add('is-visible'); enter.setAttribute('aria-hidden', 'false'); }
+          if (msg) msg.textContent = 'The Christmas tree and sign are glowing. Your wonderland is ready.';
+          if (hint) hint.textContent = 'The lights are on! Scroll down and tap the gold button to enter.';
+        }, 4800);
+      });
+    }
+  };
+  import('./assets/js/tree-intro.js').catch(activateTreeFallback);
+  window.addEventListener('error', (event) => {
+    if (event.filename && event.filename.includes('tree-intro.js')) activateTreeFallback(event.message);
+  });
+  window.setTimeout(() => {
+    if (!window.__CWM_TREE_READY && !window.__CWM_TREE_FAILED) activateTreeFallback('No successful 3D render was detected.');
+  }, 6500);
+</script>
 </body>
 </html>
