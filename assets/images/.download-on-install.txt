@@ -1,0 +1,1 @@
+Real Christmas photographs are downloaded by the included PowerShell installer.

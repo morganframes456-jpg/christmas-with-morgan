@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030304">
+  <meta name="description" content="Light the Christmas tree and enter the Christmas wonderland by MORGAN FRAMES.">
+  <title>Light the Christmas Tree — Christmas with Morgan</title>
+  <link rel="stylesheet" href="assets/css/tree-intro.css">
+  <link rel="stylesheet" href="assets/css/scroll-fix.css">
+  <link rel="stylesheet" href="assets/css/music.css">
+  <link rel="stylesheet" href="assets/css/navigation-guide.css">
+</head>
+<body class="tree-intro">
+  <main class="intro-shell" id="intro-shell">
+    <div class="intro-sky-glow" aria-hidden="true"></div>
+    <div class="intro-stars" aria-hidden="true"></div>
+    <div class="intro-topline">
+      <span class="intro-brand">MORGAN FRAMES</span>
+      <button class="ignite-button intro-top-ignite" id="ignite-button" type="button" aria-label="Tap to light up the Christmas tree and Merry Christmas sign"><span class="button-spark">✦</span> TAP ME <span class="button-arrow">↗</span></button>
+      <span class="intro-edition">CHRISTMAS 2026</span>
+    </div>
+    <section class="tree-stage" aria-label="Three-dimensional Christmas tree and illuminated Merry Christmas sign">
+      <canvas id="tree-canvas" aria-label="A realistic three-dimensional Christmas tree beside a Merry Christmas sign"></canvas>
+      <div class="tree-vignette" aria-hidden="true"></div>
+      <div class="tree-ground-glow" aria-hidden="true"></div>
+    </section>
+    <section class="intro-copy">
+      <div class="intro-kicker"><span></span> A LITTLE CHRISTMAS MAGIC <span></span></div>
+      <h1>The magic begins <em>with a light.</em></h1>
+      <p id="intro-message">A little wonder is waiting in the dark. Tap the button above and watch the tree and Christmas sign come to life.</p>
+      <div class="intro-scroll-guide" id="intro-scroll-guide" role="status" aria-live="polite">
+        <span class="scroll-guide-icon" aria-hidden="true">↓</span>
+        <span class="scroll-guide-copy">
+          <strong>SCROLL DOWN TO CONTINUE</strong>
+          <small id="intro-scroll-hint">After the tree lights up, scroll down to find your entrance button.</small>
+        </span>
+        <span class="scroll-guide-trail" aria-hidden="true">⌄</span>
+      </div>
+      <a class="enter-button" id="enter-button" href="welcome.html" aria-hidden="true">ENTER THE CHRISTMAS WONDERLAND <span>→</span></a>
+    </section>
+    <footer class="intro-footer"><span>FOUR NAMES · FOUR LITTLE ADVENTURES</span><span>MADE WITH LOVE · MORGAN FRAMES</span></footer>
+  </main>
+  <noscript><p class="no-script">Please enable JavaScript to experience the 3D Christmas tree.</p></noscript>
+  <script src="assets/js/music.js"></script><script type="module" src="assets/js/tree-intro.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.idea/
+.venv/
+venv/
+node_modules/
+*.zip
+*.mp4
+*.mkv
+*.mov
+*.avi

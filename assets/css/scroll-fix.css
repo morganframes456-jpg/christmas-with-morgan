@@ -1,0 +1,113 @@
+/* V7 SCROLL FIX — keep content pages naturally scrollable while preserving immersive screens */
+html {
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scroll-behavior: smooth;
+}
+
+body:not(.game3d-open):not(.game-open) {
+  display: block;
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  position: relative;
+}
+
+.site-shell {
+  display: block;
+  height: auto !important;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: visible !important;
+}
+
+main {
+  display: block;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+/* The tree introduction remains a full-screen scene, but can scroll on short windows/mobile. */
+body.tree-intro {
+  height: auto !important;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+body.tree-intro .intro-shell {
+  height: auto !important;
+  min-height: 100vh;
+  min-height: 100svh;
+  grid-template-rows: auto minmax(380px, 1fr) auto auto;
+  overflow: visible !important;
+}
+
+body.tree-intro .tree-stage {
+  min-height: 380px;
+  height: auto;
+}
+
+body.tree-intro .tree-stage canvas {
+  min-height: 380px;
+}
+
+/* A full-screen game may itself scroll on short displays; the page behind it stays locked. */
+body.game3d-open,
+body.game-open {
+  overflow: hidden !important;
+}
+
+.game3d-overlay.is-open {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+
+.game3d-layout {
+  flex: 1 0 auto;
+  height: auto !important;
+  min-height: calc(100% - 66px);
+}
+
+.game3d-stage {
+  flex: 1 0 220px;
+}
+
+/* Keep scroll gestures usable on touch devices without affecting the game canvas. */
+body:not(.tree-intro) {
+  overscroll-behavior-y: auto;
+}
+
+@media (max-width: 700px) {
+  body.tree-intro .intro-shell {
+    grid-template-rows: auto minmax(320px, 1fr) auto auto;
+  }
+  body.tree-intro .tree-stage,
+  body.tree-intro .tree-stage canvas {
+    min-height: 320px;
+  }
+  .game3d-layout {
+    min-height: calc(100% - 56px);
+  }
+}
+
+/* Make the scrollbar visible but visually integrated with the red winter palette. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(226, 74, 108, .75) rgba(30, 5, 14, .65);
+}
+html::-webkit-scrollbar { width: 11px; }
+html::-webkit-scrollbar-track { background: rgba(30, 5, 14, .72); }
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f16b86, #8e092b);
+  border: 2px solid rgba(30, 5, 14, .72);
+  border-radius: 999px;
+}
+html::-webkit-scrollbar-thumb:hover { background: #ff91a6; }

@@ -1,0 +1,28 @@
+
+/* CHRISTMAS WITH MORGAN V9 — real soundtrack controls */
+.cwm-audio-control {
+  position: fixed; z-index: 10050; right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom)); min-height: 46px;
+  padding: 11px 17px; border: 1px solid rgba(255,222,190,.42); border-radius: 999px;
+  color: #fff8f4; background: linear-gradient(135deg,#780b26,#d71945 62%,#8f1028);
+  box-shadow: 0 10px 30px rgba(0,0,0,.32), 0 0 22px rgba(220,24,65,.24), inset 0 1px 0 rgba(255,255,255,.22);
+  font: 800 11px/1.2 Arial,sans-serif; letter-spacing: .07em; cursor: pointer;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.cwm-audio-control.is-playing { border-color: rgba(255,220,145,.8); box-shadow: 0 0 24px rgba(255,197,93,.32),0 10px 30px rgba(0,0,0,.3); }
+.cwm-audio-control:focus-visible { outline: 3px solid #ffe5a5; outline-offset: 4px; }
+body[data-person="bonita"] .music-toggle, body[data-person="gloria"] .music-toggle,
+body[data-person="denise"] .music-toggle, body[data-person="manku"] .music-toggle {
+  border-color: rgba(255,220,190,.65); box-shadow: 0 0 18px rgba(213,27,68,.18);
+}
+@media(max-width:600px) {
+  .cwm-audio-control { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); min-height: 44px; padding: 10px 13px; font-size: 10px; max-width: calc(100vw - 24px); }
+}
+
+/* V10: Carol of the Bells is a no-toggle soundtrack on the tree and main welcome screens. */
+body.tree-intro .cwm-audio-control,
+body[data-person="home"] .cwm-audio-control,
+body.tree-intro [data-music-toggle],
+body[data-person="home"] [data-music-toggle] {
+  display: none !important;
+}
